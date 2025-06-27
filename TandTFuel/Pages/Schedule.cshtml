@@ -1,0 +1,62 @@
+@page
+@model TandTFuel.Pages.Schedule
+@{
+    ViewData["Title"] = "Schedule";
+    Layout = "_Layout"; // ✅ This connects to Pages/Shared/_Layout.cshtml
+}
+
+<div class="container mt-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="text-primary mb-0"><i class="bi bi-calendar-check"></i> Schedule</h3>
+        <a href="/Schedule/Create" class="btn btn-outline-primary rounded-pill">
+            <i class="bi bi-plus-circle"></i> Add New Shift
+        </a>
+    </div>
+
+    <!-- Schedule Table -->
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-hover table-bordered align-middle">
+            <thead class="table-light text-center">
+                <tr>
+                    <th>#</th>
+                    <th>Date</th>
+                    <th>Employee</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Schedules.Any())
+                {
+                    int index = 1;
+                    foreach (var item in Model.Schedules)
+                    {
+                        <tr class="text-center">
+                            <td>@index</td>
+                            <td>@item.Date.ToString("dd MMM yyyy")</td>
+                            <td>@item.Employee</td>
+                            <td>@item.StartTime</td>
+                            <td>@item.EndTime</td>
+                            <td>@item.Role</td>
+                            <td>
+                                <a href="/Schedule/Edit/@item.Id" class="btn btn-sm btn-outline-secondary rounded-pill"><i class="bi bi-pencil-square"></i></a>
+                                <a href="/Schedule/Delete/@item.Id" class="btn btn-sm btn-outline-danger rounded-pill"><i class="bi bi-trash"></i></a>
+                            </td>
+                        </tr>
+                        index++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">No schedule records available.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
