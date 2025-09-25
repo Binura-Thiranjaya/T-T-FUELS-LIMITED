@@ -1,0 +1,85 @@
+@page
+@model TandTFuel.Pages.Stations.Index
+
+@{
+    Layout = "Shared/_Layout";
+    ViewData["Title"] = "Manage Stations";
+    var isEdit = Model.FormStation?.Id > 0;
+
+
+}
+
+<h2>@(isEdit ? "Edit Station" : "Add New Station")</h2>
+
+<form method="post" asp-page-handler="CreateOrUpdate" class="mb-4">
+    <input type="hidden" asp-for="FormStation.Id" />
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label asp-for="FormStation.StationCode" class="form-label"></label>
+            <input asp-for="FormStation.StationCode" class="form-control" />
+        </div>
+        <div class="col-md-3">
+            <label asp-for="FormStation.Name" class="form-label"></label>
+            <input asp-for="FormStation.Name" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label asp-for="FormStation.Location" class="form-label"></label>
+            <input asp-for="FormStation.Location" class="form-control" />
+        </div>
+        <div class="col-md-2">
+            <label asp-for="FormStation.IsActive" class="form-label d-block"></label>
+            <input asp-for="FormStation.IsActive" class="form-check-input me-2" />
+            <button type="submit" class="btn btn-success w-100 mt-2">@((isEdit) ? "Update" : "Add")</button>
+        </div>
+        <span asp-validation-for="FormStation.StationCode" class="text-danger fw-semibold small d-block mt-1"></span>
+        <span asp-validation-for="FormStation.Name" class="text-danger fw-semibold small d-block mt-1"></span>
+        <span asp-validation-for="FormStation.Location" class="text-danger fw-semibold small d-block mt-1"></span>
+
+    </div>
+</form>
+
+<!-- Stations Table -->
+<table class="table table-bordered table-striped table-responsive">
+    <thead class="table-light">
+        <tr>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Status</th>
+            <th style="width: 140px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var station in Model.Stations)
+        {
+            <tr>
+                <td>@station.StationCode</td>
+                <td>@station.Name</td>
+                <td>@station.Location</td>
+                <td>
+                    <span class="badge bg-@(station.IsActive ? "success" : "secondary")">
+                        @(station.IsActive ? "Active" : "Inactive")
+                    </span>
+                </td>
+
+                <td>
+                    <a asp-page="Index" asp-route-EditId="@station.Id" class="btn btn-sm btn-warning">Edit</a>
+
+                    @* <form method="post" asp-page-handler="Delete" asp-route-id="@station.Id" class="d-inline"> *@
+                    @*     <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this station?');">Delete</button> *@
+                    @* </form> *@
+                    <form method="post" asp-page-handler="ToggleStatus" asp-route-id="@station.Id" class="d-inline">
+                        <button type="submit" class="btn btn-sm @(station.IsActive ? "btn-outline-secondary" : "btn-success")">
+                            @(station.IsActive ? "Deactivate" : "Activate")
+                        </button>
+                    </form>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

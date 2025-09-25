@@ -1,0 +1,10 @@
+wwwroot\css\site.css
+wwwroot\js\site.js
+wwwroot\lib\bootstrap-icons.css
+wwwroot\lib\bootstrap.bundle.min.js
+wwwroot\lib\bootstrap.min.css
+C:\Projects\T and T\T and T\TandTFuel\TandTFuel\wwwroot\lib\bootstrap.bundle.min.js
+C:\Projects\T and T\T and T\TandTFuel\TandTFuel\wwwroot\lib\bootstrap.min.css
+C:\Projects\T and T\T and T\TandTFuel\TandTFuel\wwwroot\lib\bootstrap-icons.css
+C:\Projects\T and T\T and T\TandTFuel\TandTFuel\wwwroot\js\site.js
+C:\Projects\T and T\T and T\TandTFuel\TandTFuel\wwwroot\css\site.css

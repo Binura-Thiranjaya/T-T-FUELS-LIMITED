@@ -4,7 +4,65 @@
     ViewData["Title"] = "Home page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+
+<div class="container mt-4">
+    <!-- Welcome Section -->
+    <div class="row">
+        <div class="col-12 text-center mb-4">
+            <h2 class="fw-bold">Welcome, Admin 👋</h2>
+            <p class="text-muted">Here’s an overview of T and T Fuel Management</p>
+        </div>
+    </div>
+
+    <!-- Dashboard Cards -->
+    <div class="row g-4">
+        <!-- Expiring Products -->
+        <div class="col-md-4 col-sm-6">
+            <div class="card shadow-lg rounded-3 border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-exclamation-triangle-fill text-warning" style="font-size:2rem;"></i>
+                    <h5 class="mt-3">Expiring Products</h5>
+                    <p class="text-muted">Check and update products nearing expiry.</p>
+                    <a href="/Products/Expiring" class="btn btn-warning btn-sm">View</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stock Count -->
+        <div class="col-md-4 col-sm-6">
+            <div class="card shadow-lg rounded-3 border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-box-seam text-success" style="font-size:2rem;"></i>
+                    <h5 class="mt-3">Stock Levels</h5>
+                    <p class="text-muted">Monitor current stock of fuel & gas cylinders.</p>
+                    <a href="/Stock/Index" class="btn btn-success btn-sm">Check</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sales / Transactions -->
+        <div class="col-md-4 col-sm-6">
+            <div class="card shadow-lg rounded-3 border-0 h-100">
+                <div class="card-body text-center">
+                    <i class="bi bi-receipt-cutoff text-primary" style="font-size:2rem;"></i>
+                    <h5 class="mt-3">Transactions</h5>
+                    <p class="text-muted">Manage daily fuel and gas sales records.</p>
+                    <a href="/Transactions/Index" class="btn btn-primary btn-sm">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports Section -->
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-body">
+                    <h4 class="mb-3">Reports & Insights</h4>
+                    <p class="text-muted">Generate stock, sales, and expiry reports.</p>
+                    <a href="/Reports/Index" class="btn btn-dark">Go to Reports</a>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

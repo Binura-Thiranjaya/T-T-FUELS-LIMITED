@@ -1,0 +1,160 @@
+@page
+@model TandTFuel.Pages.Employees.Index
+
+@{
+    ViewData["Title"] = "Manage Employees";
+}
+
+<h2 class="mb-4">Manage Employees</h2>
+<h2 class="mb-4">Manage Employees</h2>
+
+<form method="post" class="mb-5 border rounded p-4 bg-light shadow-sm">
+    <div class="row">
+        <!-- Left Column -->
+        <div class="col-md-6">
+            <h5 class="border-bottom pb-2 mb-3">Basic Information</h5>
+
+            <div class="mb-3">
+                <label asp-for="FormEmployee.Name" class="form-label">Full Name</label>
+                <input asp-for="FormEmployee.Name" class="form-control" />
+                <span asp-validation-for="FormEmployee.Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FormEmployee.Email" class="form-label">Email</label>
+                <input asp-for="FormEmployee.Email" class="form-control" />
+                <span asp-validation-for="FormEmployee.Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FormEmployee.MobileNumber" class="form-label">Mobile Number</label>
+                <input asp-for="FormEmployee.MobileNumber" class="form-control" placeholder="e.g. 07XXXXXXXXX" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FormEmployee.NINumber" class="form-label">NI Number</label>
+                <input asp-for="FormEmployee.NINumber" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FormEmployee.DateBirth" class="form-label">Date Of Birth</label>
+                <input asp-for="FormEmployee.DateBirth" type="date" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FormEmployee.DateJoined" class="form-label">Date Joined</label>
+                <input asp-for="FormEmployee.DateJoined" type="date" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FormEmployee.RoleName" class="form-label">Role</label>
+                <select asp-for="FormEmployee.RoleName" class="form-select">
+                    <option disabled selected>-- Select Role --</option>
+                    <option>Manager</option>
+                    <option>Cashier</option>
+                    <option>Assistant</option>
+                    <option>Supervisor</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Fuel Stations Assigned</label>
+                <select class="form-select" multiple>
+                    <option>Station A</option>
+                    <option>Station B</option>
+                    <option>Station C</option>
+                    <option>Station D</option>
+                </select>
+                <small class="text-muted">Hold Ctrl (Windows) or Cmd (Mac) to select multiple</small>
+            </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-md-6">
+            <h5 class="border-bottom pb-2 mb-3">Pay Details</h5>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label asp-for="FormEmployee.RateA" class="form-label">Rate A (£/hr)</label>
+                    <input asp-for="FormEmployee.RateA" class="form-control" placeholder="e.g. 11.00" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="FormEmployee.HoursA" class="form-label">Hours at Rate A</label>
+                    <input asp-for="FormEmployee.HoursA" class="form-control" placeholder="e.g. 20" />
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FormEmployee.RateB" class="form-label">Rate B (£/hr)</label>
+                <input asp-for="FormEmployee.RateB" class="form-control" placeholder="e.g. 9.50" />
+                <small class="text-muted">Used for additional hours beyond Rate A</small>
+            </div>
+
+           
+
+            <h5 class="border-bottom pb-2 mb-3">Login Details</h5>
+
+            <div class="mb-3">
+                <label asp-for="FormEmployee.UserName" class="form-label">Username</label>
+                <input asp-for="FormEmployee.UserName" class="form-control" placeholder="Choose a username" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="FormEmployee.Password" class="form-label">Password</label>
+                <input asp-for="FormEmployee.Password" type="password" class="form-control" placeholder="Enter password" />
+            </div>
+            <div class="form-check mb-3">
+                <input asp-for="FormEmployee.IsActive" class="form-check-input" />
+                <label asp-for="FormEmployee.IsActive" class="form-check-label">Active</label>
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">Save Employee</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+@* @if (Model.EmployeeList?.Any() == true) *@
+@* { *@
+@*     <h4>Employee List</h4> *@
+@*     <table class="table table-striped mt-3"> *@
+@*         <thead> *@
+@*             <tr> *@
+@*                 <th>Name</th> *@
+@*                 <th>Email</th> *@
+@*                 <th>Mobile</th> *@
+@*                 <th>NI</th> *@
+@*                 <th>Role</th> *@
+@*                 <th>Joined</th> *@
+@*                 <th>Rate A (£)</th> *@
+@*                 <th>Rate B (£)</th> *@
+@*                 <th>Status</th> *@
+@*             </tr> *@
+@*         </thead> *@
+@*         <tbody> *@
+@*             @foreach (var emp in Model.EmployeeList) *@
+@*             { *@
+@*                 <tr> *@
+@*                     <td>@emp.Name</td> *@
+@*                     <td>@emp.Email</td> *@
+@*                     <td>@emp.MobileNumber</td> *@
+@*                     <td>@emp.NINumber</td> *@
+@*                     <td>@emp.RoleName</td> *@
+@*                     <td>@emp.DateJoined.ToShortDateString()</td> *@
+@*                     <td>£@emp.RateA.ToString("F2") <br />@emp.HoursA hrs</td> *@
+@*                     <td>£@emp.RateB.ToString("F2")</td> *@
+@*                     <td> *@
+@*                         @if (emp.IsActive) *@
+@*                         { *@
+@*                             <span class="badge bg-success">Active</span> *@
+@*                         } *@
+@*                         else *@
+@*                         { *@
+@*                             <span class="badge bg-secondary">Inactive</span> *@
+@*                         } *@
+@*                     </td> *@
+@*                 </tr> *@
+@*             } *@
+@*         </tbody> *@
+@*     </table> *@
+@* } *@

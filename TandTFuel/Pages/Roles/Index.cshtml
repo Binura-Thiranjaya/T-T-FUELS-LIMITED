@@ -1,0 +1,84 @@
+@page
+@model TandTFuel.Pages.Roles.Index
+@{
+    Layout = "Shared/_Layout";
+    ViewData["Title"] = "Manage Roles";
+}
+
+<h2 class="mb-4">Manage Roles</h2>
+
+<!-- Create / Edit Form -->
+<form method="post" asp-page-handler="CreateOrUpdate" class="mb-5">
+    <div class="row g-3 align-items-end">
+        <input type="hidden" asp-for="FormRole.Id" />
+
+        <div class="col-md-3">
+            <label asp-for="FormRole.RoleCode" class="form-label"></label>
+            <input asp-for="FormRole.RoleCode" class="form-control" placeholder="e.g. MGR" />
+            <span asp-validation-for="FormRole.RoleCode" class="text-danger small d-block mt-1"></span>
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="FormRole.RoleName" class="form-label"></label>
+            <input asp-for="FormRole.RoleName" class="form-control" />
+            <span asp-validation-for="FormRole.RoleName" class="text-danger small d-block mt-1"></span>
+        </div>
+
+        <div class="col-md-2">
+            <div class="form-check mt-4">
+                <input asp-for="FormRole.IsActive" class="form-check-input" />
+                <label asp-for="FormRole.IsActive" class="form-check-label"></label>
+            </div>
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Save</button>
+        </div>
+    </div>
+</form>
+
+<hr />
+
+<!-- List Existing Roles -->
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>Role Code</th>
+            <th>Role Name</th>
+            <th>Status</th>
+            <th style="width: 180px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var role in Model.Roles)
+    {
+        <tr>
+            <td>@role.RoleCode</td>
+            <td>@role.RoleName</td>
+            <td>
+                <span class="badge @(role.IsActive ? "bg-success" : "bg-secondary")">
+                    @(role.IsActive ? "Active" : "Inactive")
+                </span>
+            </td>
+            <td>
+                <form method="post" class="d-inline" asp-page-handler="Edit">
+                    <input type="hidden" name="id" value="@role.Id" />
+                    <button type="submit" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil-square"></i> Edit
+                    </button>
+                </form>
+                <form method="post" class="d-inline" asp-page-handler="ToggleActive">
+                    <input type="hidden" name="id" value="@role.Id" />
+                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                        @(role.IsActive ? "Deactivate" : "Activate")
+                    </button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
