@@ -1,31 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Projects\\T and T\\T and T\\TandTFuel\\TandTFuel\\TandTFuel.csproj": {}
+    "/Users/binurathiranjaya/Projects/TandTFuel/TandTFuel/TandTFuel.csproj": {}
   },
   "projects": {
-    "C:\\Projects\\T and T\\T and T\\TandTFuel\\TandTFuel\\TandTFuel.csproj": {
+    "/Users/binurathiranjaya/Projects/TandTFuel/TandTFuel/TandTFuel.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Projects\\T and T\\T and T\\TandTFuel\\TandTFuel\\TandTFuel.csproj",
+        "projectUniqueName": "/Users/binurathiranjaya/Projects/TandTFuel/TandTFuel/TandTFuel.csproj",
         "projectName": "TandTFuel",
-        "projectPath": "C:\\Projects\\T and T\\T and T\\TandTFuel\\TandTFuel\\TandTFuel.csproj",
-        "packagesPath": "C:\\Users\\binur\\.nuget\\packages\\",
-        "outputPath": "C:\\Projects\\T and T\\T and T\\TandTFuel\\TandTFuel\\obj\\",
+        "projectPath": "/Users/binurathiranjaya/Projects/TandTFuel/TandTFuel/TandTFuel.csproj",
+        "packagesPath": "/Users/binurathiranjaya/.nuget/packages/",
+        "outputPath": "/Users/binurathiranjaya/Projects/TandTFuel/TandTFuel/obj/",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\binur\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "/Users/binurathiranjaya/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -90,7 +84,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.304/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.305/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

@@ -1,84 +1,55 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace TandTFuel.Models;
-
-public class Employee
+namespace TandTFuel.Models
 {
-    [Key] // Primary Key
-    public int Id { get; set; }
+    public class Employee
+    {
+        [Key]
+        public int Id { get; set; }
 
-    [Required(ErrorMessage = "Full name is required")]
-    [StringLength(100, ErrorMessage = "Name cannot be longer than 100 characters")]
-    public string Name { get; set; } = "";
+        [Required, StringLength(100)]
+        public string Name { get; set; } = "";
 
-    [Required(ErrorMessage = "Email is required")]
-    [EmailAddress(ErrorMessage = "Invalid Email Address")]
-    [StringLength(150)]
-    public string Email { get; set; } = "";
+        [Required, EmailAddress, StringLength(150)]
+        public string Email { get; set; } = "";
+        
+        //mobile number add
 
-    [Required(ErrorMessage = "NI Number is required")]
-    [StringLength(20, ErrorMessage = "NI Number must be less than 20 characters")]
-    public string NINumber { get; set; } = "";
+        [Required, StringLength(20)]
+        public string NINumber { get; set; } = "";
 
-    [Required(ErrorMessage = "Date joined is required")]
-    [DataType(DataType.Date)]
-    public DateTime DateJoined { get; set; }
+        [Required, Column(TypeName = "date")]
+        public DateOnly DateBirth { get; set; }
 
-    [Required(ErrorMessage = "Date of Birth is required")]
-    [DataType(DataType.Date)]
-    [Column(TypeName = "date")] // ensures only date is stored in DB
-    public DateOnly DateBirth { get; set; }
+        [Required, Column(TypeName = "date")]
+        public DateOnly DateJoined { get; set; }
 
-    // 🔹 RoleId instead of RoleName
-    [Required(ErrorMessage = "Role is required")]
-    public int RoleId { get; set; }
+        [Required]
+        public int RoleId { get; set; }
+        public Role Role { get; set; } = null!;
 
-    [ForeignKey("RoleId")]
-    public Role Role { get; set; } = null!; // navigation property
+        [Required, Phone, StringLength(15)]
+        public string MobileNumber { get; set; } = "";
 
-    [Required(ErrorMessage = "Mobile number is required")]
-    [Phone(ErrorMessage = "Invalid mobile number")]
-    [StringLength(15)]
-    public string MobileNumber { get; set; } = "";
+        public bool IsActive { get; set; } = true;
 
-    [Range(0, 40, ErrorMessage = "Weekly hours must be between 0 and 40")]
-    public double WeeklyHours { get; set; }
+        [Column(TypeName = "decimal(10,2)")]
+        public decimal RateA { get; set; }
 
-    public bool IsActive { get; set; } = true;
+        [Column(TypeName = "decimal(10,2)")]
+        public decimal RateB { get; set; }
 
-    [Range(0, 1000, ErrorMessage = "Rate A must be a positive value")]
-    [Column(TypeName = "decimal(10,2)")]
-    public decimal RateA { get; set; }
+        public double HoursA { get; set; }
+        public double HoursB { get; set; }
 
-    [Range(0, 1000, ErrorMessage = "Rate B must be a positive value")]
-    [Column(TypeName = "decimal(10,2)")]
-    public decimal RateB { get; set; }
+        [Required]
+        public string PasswordHash { get; set; } = "";
+        public DateTime? PasswordSetDate { get; set; }
 
-    [Range(0, 168, ErrorMessage = "Hours A must be between 0 and 168")]
-    public double HoursA { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public int CreatedUserId { get; set; }
 
-    [Range(0, 168, ErrorMessage = "Hours B must be between 0 and 168")]
-    public double HoursB { get; set; }
-
-    [Required(ErrorMessage = "Username is required")]
-    [StringLength(50, ErrorMessage = "Username cannot be longer than 50 characters")]
-    public string UserName { get; set; } = "";
-
-    [Required(ErrorMessage = "Password is required")]
-    [StringLength(100, MinimumLength = 6, ErrorMessage = "Password must be at least 6 characters")]
-    [DataType(DataType.Password)]
-    public string Password { get; set; } = "";
-
-    // Auditing fields
-    [Required]
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
-    [Required]
-    public int CreatedUserId { get; set; }
-
-    public DateTime? UpdatedAt { get; set; }
-
-    // 🔹 Many-to-Many with Stations
-    public ICollection<EmployeeStation> EmployeeStations { get; set; } = new List<EmployeeStation>();
+        public ICollection<EmployeeStation> EmployeeStations { get; set; } = new List<EmployeeStation>();
+    }
 }

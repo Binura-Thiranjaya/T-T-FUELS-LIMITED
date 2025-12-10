@@ -1,55 +1,59 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using TandTFuel.Data;
-using Microsoft.Data.SqlClient; // For SqlException
+using Microsoft.Data.SqlClient;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Add services
 builder.Services.AddRazorPages();
 
-// ✅ Add your ApplicationDbContext with SQL Server
+// Add DbContext
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// Add Authentication
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Login";
+        options.LogoutPath = "/Logout";
+        options.AccessDeniedPath = "/AccessDenied";
+        options.ExpireTimeSpan = TimeSpan.FromHours(12);
+    });
+
+builder.Services.AddAuthorization();
+
 var app = builder.Build();
 
-// ✅ Try DB connection/test on startup
+// Test DB connection
 try
 {
     using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-
-    // Try connecting to the database
     if (!dbContext.Database.CanConnect())
-    {
-        Console.WriteLine("❌ Cannot connect to the database. Please check the connection string or SQL Server.");
-    }
+        Console.WriteLine("❌ Cannot connect to DB.");
     else
-    {
-        Console.WriteLine("✅ Database connection successful.");
-    }
+        Console.WriteLine("✅ Database connected.");
 }
 catch (SqlException ex)
 {
-    Console.WriteLine("❌ SQL Error while connecting to the database:");
-    Console.WriteLine(ex.Message);
-}
-catch (Exception ex)
-{
-    Console.WriteLine("❌ Unexpected error during database setup:");
-    Console.WriteLine(ex.Message);
+    Console.WriteLine("❌ SQL Error: " + ex.Message);
 }
 
 // Middleware pipeline
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
-    app.UseHsts(); // Adds HSTS in production
+    app.UseHsts();
 }
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+
+app.UseAuthentication(); // ✅ Important
 app.UseAuthorization();
+
 app.MapRazorPages();
 app.Run();

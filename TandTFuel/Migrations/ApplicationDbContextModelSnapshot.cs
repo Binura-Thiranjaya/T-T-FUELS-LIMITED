@@ -36,11 +36,11 @@ namespace TandTFuel.Migrations
                     b.Property<int>("CreatedUserId")
                         .HasColumnType("int");
 
-                    b.Property<DateOnly>("DateBirth")
+                    b.Property<DateTime>("DateBirth")
                         .HasColumnType("date");
 
                     b.Property<DateTime>("DateJoined")
-                        .HasColumnType("datetime2");
+                        .HasColumnType("date");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -71,10 +71,12 @@ namespace TandTFuel.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.Property<string>("Password")
+                    b.Property<string>("PasswordHash")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime?>("PasswordSetDate")
+                        .HasColumnType("datetime2");
 
                     b.Property<decimal>("RateA")
                         .HasColumnType("decimal(10,2)");
@@ -85,18 +87,16 @@ namespace TandTFuel.Migrations
                     b.Property<int>("RoleId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("UserName")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
-                    b.Property<double>("WeeklyHours")
-                        .HasColumnType("float");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("NINumber")
+                        .IsUnique();
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.HasIndex("RoleId");
 
@@ -105,19 +105,13 @@ namespace TandTFuel.Migrations
 
             modelBuilder.Entity("TandTFuel.Models.EmployeeStation", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
                     b.Property<int>("EmployeeId")
                         .HasColumnType("int");
 
                     b.Property<int>("StationId")
                         .HasColumnType("int");
 
-                    b.HasKey("Id");
+                    b.HasKey("EmployeeId", "StationId");
 
                     b.HasIndex("StationId");
 
@@ -183,15 +177,15 @@ namespace TandTFuel.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
                     b.Property<string>("StationCode")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("StationName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
@@ -207,9 +201,9 @@ namespace TandTFuel.Migrations
             modelBuilder.Entity("TandTFuel.Models.Employee", b =>
                 {
                     b.HasOne("TandTFuel.Models.Role", "Role")
-                        .WithMany()
+                        .WithMany("Employees")
                         .HasForeignKey("RoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Role");
@@ -237,6 +231,11 @@ namespace TandTFuel.Migrations
             modelBuilder.Entity("TandTFuel.Models.Employee", b =>
                 {
                     b.Navigation("EmployeeStations");
+                });
+
+            modelBuilder.Entity("TandTFuel.Models.Role", b =>
+                {
+                    b.Navigation("Employees");
                 });
 
             modelBuilder.Entity("TandTFuel.Models.Station", b =>

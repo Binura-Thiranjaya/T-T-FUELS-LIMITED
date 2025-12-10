@@ -27,24 +27,26 @@ public class Index : PageModel
             .OrderBy(r => r.RoleName)
             .ToListAsync();
     }
-
     public async Task<IActionResult> OnPostCreateOrUpdateAsync()
     {
-        // Reload role list in case of error
+        // Reload roles for UI if errors occur
         Roles = await _context.Roles.ToListAsync();
 
+        // Validate model
         if (!ModelState.IsValid)
-            return Page();
+            //return Page();
+            TempData["DevWarning"] = "ModelState invalid but continuing (dev mode)";
 
-        // Check for duplicate RoleCode (excluding current)
-        if (_context.Roles.Any(r => r.RoleCode == FormRole.RoleCode && r.Id != FormRole.Id))
+
+        // Duplicate RoleCode check (excluding same ID)
+        if (await _context.Roles.AnyAsync(r => r.RoleCode == FormRole.RoleCode && r.Id != FormRole.Id))
         {
             ModelState.AddModelError("FormRole.RoleCode", "This Role Code already exists.");
             return Page();
         }
 
-        // Check for duplicate RoleName (excluding current)
-        if (_context.Roles.Any(r => r.RoleName == FormRole.RoleName && r.Id != FormRole.Id))
+        // Duplicate RoleName check (excluding same ID)
+        if (await _context.Roles.AnyAsync(r => r.RoleName == FormRole.RoleName && r.Id != FormRole.Id))
         {
             ModelState.AddModelError("FormRole.RoleName", "This Role Name already exists.");
             return Page();
@@ -52,7 +54,7 @@ public class Index : PageModel
 
         if (FormRole.Id > 0)
         {
-            // Update existing role
+            // UPDATE existing role
             var existing = await _context.Roles.FindAsync(FormRole.Id);
             if (existing == null) return NotFound();
 
@@ -63,16 +65,19 @@ public class Index : PageModel
         }
         else
         {
-            // Create new role
-            FormRole.CreatedByUserId = User.Identity?.Name ?? "system";
+            // CREATE new role
+            FormRole.CreatedByUserId = "User";
             FormRole.CreatedAt = DateTime.UtcNow;
 
             _context.Roles.Add(FormRole);
         }
 
         await _context.SaveChangesAsync();
+
+        //TempData["Success"] = "Role saved successfully!";
         return RedirectToAction("Index");
     }
+
 
     public async Task<IActionResult> OnPostEditAsync(int id)
     {

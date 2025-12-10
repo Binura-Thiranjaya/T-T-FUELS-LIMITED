@@ -25,7 +25,7 @@ public class Index : PageModel
 
     public async Task<IActionResult> OnGetAsync()
     {
-        Stations = await _context.Stations.OrderBy(s => s.Name).ToListAsync();
+        Stations = await _context.Stations.OrderBy(s => s.StationName).ToListAsync();
 
         if (EditId.HasValue)
         {
@@ -64,7 +64,7 @@ public class Index : PageModel
             if (existing == null) return NotFound();
 
             existing.StationCode = FormStation.StationCode;
-            existing.Name = FormStation.Name;
+            existing.StationName = FormStation.StationName;
             existing.Location = FormStation.Location;
             existing.IsActive = FormStation.IsActive;
             existing.UpdatedAt = DateTime.UtcNow;

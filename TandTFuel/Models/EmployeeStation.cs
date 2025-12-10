@@ -1,25 +1,16 @@
-using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations;
 
-namespace TandTFuel.Models;
-
-public class EmployeeStation
+namespace TandTFuel.Models
 {
-    [Key]
-    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    public int Id { get; set; }
+    public class EmployeeStation
+    {
+        [Required]
+        public int EmployeeId { get; set; }
+        public Employee Employee { get; set; } = null!;
 
-    [Required]
-    [Display(Name = "Employee")]
-    public int EmployeeId { get; set; }
-
-    [Required]
-    [Display(Name = "Station")]
-    public int StationId { get; set; }
-
-    [ForeignKey("EmployeeId")]
-    public Employee? Employee { get; set; }
-
-    [ForeignKey("StationId")]
-    public Station? Station { get; set; }
+        [Required]
+        public int StationId { get; set; }
+        public Station Station { get; set; } = null!;
+    }
 }

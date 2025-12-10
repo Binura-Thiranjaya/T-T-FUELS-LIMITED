@@ -19,8 +19,8 @@
             <input asp-for="FormStation.StationCode" class="form-control" />
         </div>
         <div class="col-md-3">
-            <label asp-for="FormStation.Name" class="form-label"></label>
-            <input asp-for="FormStation.Name" class="form-control" />
+            <label asp-for="FormStation.StationName" class="form-label"></label>
+            <input asp-for="FormStation.StationName" class="form-control" />
         </div>
         <div class="col-md-4">
             <label asp-for="FormStation.Location" class="form-label"></label>
@@ -32,7 +32,7 @@
             <button type="submit" class="btn btn-success w-100 mt-2">@((isEdit) ? "Update" : "Add")</button>
         </div>
         <span asp-validation-for="FormStation.StationCode" class="text-danger fw-semibold small d-block mt-1"></span>
-        <span asp-validation-for="FormStation.Name" class="text-danger fw-semibold small d-block mt-1"></span>
+        <span asp-validation-for="FormStation.StationName" class="text-danger fw-semibold small d-block mt-1"></span>
         <span asp-validation-for="FormStation.Location" class="text-danger fw-semibold small d-block mt-1"></span>
 
     </div>
@@ -54,7 +54,7 @@
         {
             <tr>
                 <td>@station.StationCode</td>
-                <td>@station.Name</td>
+                <td>@station.StationName</td>
                 <td>@station.Location</td>
                 <td>
                     <span class="badge bg-@(station.IsActive ? "success" : "secondary")">

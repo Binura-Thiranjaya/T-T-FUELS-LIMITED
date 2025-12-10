@@ -3,10 +3,11 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
 using System.Security.Claims;
-using System.Threading.Tasks;
 using TandTFuel.Data;
+using TandTFuel.Models;
+using System.Linq;
+using System.Threading.Tasks;
 using System.Collections.Generic;
 
 namespace TandTFuel.Pages
@@ -14,42 +15,33 @@ namespace TandTFuel.Pages
     public class LoginModel : PageModel
     {
         private readonly ApplicationDbContext _context;
+        public LoginModel(ApplicationDbContext context) => _context = context;
 
-        public LoginModel(ApplicationDbContext context)
-        {
-            _context = context;
-        }
+        [BindProperty, Required, EmailAddress]
+        public string Email { get; set; } = "";
 
-        [BindProperty]
-        public InputModel Input { get; set; } = new();
+        [BindProperty, Required]
+        public string Password { get; set; } = "";
 
         public string ErrorMessage { get; set; } = "";
 
-        public class InputModel
-        {
-            [Required]
-            [EmailAddress]
-            public string Email { get; set; } = "";
-
-            [Required]
-            [DataType(DataType.Password)]
-            public string Password { get; set; } = "";
-        }
-
         public void OnGet()
         {
-            // Clear any existing login session
             HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
         }
+
+        public string HashPassword(string password)
+            => Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(password));
 
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
                 return Page();
 
-            // Validate employee credentials
+            string passwordHash = HashPassword(Password);
+
             var user = _context.Employees
-                .FirstOrDefault(e => e.Email == Input.Email && e.Password == Input.Password && e.IsActive);
+                .FirstOrDefault(e => e.Email == Email && e.PasswordHash == passwordHash && e.IsActive);
 
             if (user == null)
             {
@@ -57,7 +49,7 @@ namespace TandTFuel.Pages
                 return Page();
             }
 
-            // Create user claims
+            // Create authentication claims
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
@@ -66,18 +58,21 @@ namespace TandTFuel.Pages
                 new Claim("RoleId", user.RoleId.ToString())
             };
 
-            var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-
+            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             await HttpContext.SignInAsync(
                 CookieAuthenticationDefaults.AuthenticationScheme,
-                new ClaimsPrincipal(claimsIdentity),
-                new AuthenticationProperties
-                {
-                    IsPersistent = true // Keep user logged in
-                });
+                new ClaimsPrincipal(identity),
+                new AuthenticationProperties { IsPersistent = true });
 
-            // Redirect to dashboard after login
+            // ✅ Force first-time password change
+            if (user.PasswordSetDate == null)
+            {
+                return RedirectToPage("/ChangePassword");
+            }
+
+            // Normal redirect after login
             return RedirectToPage("/Index");
         }
+
     }
 }

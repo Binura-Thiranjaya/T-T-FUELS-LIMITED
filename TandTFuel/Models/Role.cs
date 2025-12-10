@@ -24,4 +24,7 @@ public class Role
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public DateTime? UpdatedAt { get; set; }
+    
+    public ICollection<Employee> Employees { get; set; }
+
 }

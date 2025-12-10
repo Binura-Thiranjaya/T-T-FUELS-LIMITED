@@ -15,7 +15,7 @@ namespace TandTFuel.Models
         [Required]
         [MaxLength(100)]
         [Display(Name = "Station Name")]
-        public string Name { get; set; }
+        public string StationName { get; set; }
 
         [MaxLength(200)]
         [Display(Name = "Location")]
